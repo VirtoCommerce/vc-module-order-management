@@ -52,7 +52,6 @@ toolbar.add({
     permissions: "order:update",
     disabled: (ctx) => !ctx.selection.length,
     onClick: async (ctx) => {
-      if (!ctx.selection.length) return; // the toolbar's overflow menu doesn't apply "disabled"
       const o = ctx.order;
       o.items = (o.items ?? []).filter((x) => !ctx.selection.includes(x));
       await ctx.recalculate();
