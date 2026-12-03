@@ -1,14 +1,12 @@
 import * as blades from "./pages";
 import * as locales from "./locales";
 import { defineAppModule, useExtensionPoint } from "@vc-shell/framework";
-import { markRaw } from "vue";
 import { api, mergeServerState, type ProductEntry } from "./api";
 import type { OrdersDetailsToolbarCommand, OrdersDetailsToolbarContext } from "./toolbar";
 
 // The AngularJS module adds "Add item" and "Remove" to the order's line items toolbar (toolbarService.register on
 // customerOrderItemsController). The Vue order blade shows the line items as a table of its own, so the commands are on
 // the order blade's toolbar ("orders-details-toolbar") and act on the items ticked there.
-const none = markRaw({ render: () => null });
 const toolbar = useExtensionPoint("orders-details-toolbar");
 
 // the server adds the products (store pricing) and saves the order
@@ -27,7 +25,6 @@ async function addProducts(ctx: OrdersDetailsToolbarContext, products: ProductEn
 toolbar.add({
   id: "order-management-add-item",
   priority: 0,
-  component: none,
   meta: {
     title: "ORDER_MANAGEMENT.ITEMS.ADD",
     icon: "lucide-plus",
@@ -45,7 +42,6 @@ toolbar.add({
 toolbar.add({
   id: "order-management-remove",
   priority: 1,
-  component: none,
   meta: {
     title: "ORDER_MANAGEMENT.ITEMS.REMOVE",
     icon: "lucide-trash-2",
