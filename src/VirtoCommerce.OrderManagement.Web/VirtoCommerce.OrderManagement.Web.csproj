@@ -20,6 +20,7 @@
     <None Remove="node_modules\**" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="VirtoCommerce.Platform.Security" Version="3.1113.0" />
     <PackageReference Include="VirtoCommerce.CatalogModule.Core" Version="3.1048.0" />
     <!-- Transitive override: Hangfire.MySqlStorage 2.0.3 pulls MySqlConnector 1.0.0 (GHSA-473q-m89c-ghf8, fixed in 2.6.1). Same version as platform. -->
     <PackageReference Include="MySqlConnector" Version="2.6.2" />
